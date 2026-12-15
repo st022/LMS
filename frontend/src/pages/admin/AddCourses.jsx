@@ -8,7 +8,7 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
 import { ClipLoader } from 'react-spinners';
-import { setCourseData } from '../../redux/courseSlice';
+import { setCourseData, setCreatorCourseData, setSelectedCourseData } from '../../redux/courseSlice';
 function AddCourses() {
   const navigate = useNavigate()
   const { courseId } = useParams()
@@ -27,7 +27,7 @@ function AddCourses() {
   const [backendImage, setBackendImage] = useState(null)
   let [loading, setLoading] = useState(false)
   const dispatch = useDispatch()
-  const { courseData } = useSelector(state => state.course)
+  const { courseData, creatorCourseData, selectedCourseData } = useSelector(state => state.course)
 
 
 
@@ -88,18 +88,30 @@ function AddCourses() {
       );
 
       const updatedCourse = result.data;
+      const cachedCourse = courseData.find(course => course._id === courseId)
+      const courseForStore = {
+        ...cachedCourse,
+        ...updatedCourse,
+        // The edit endpoint returns lecture IDs; keep populated lecture data in the client cache.
+        lectures: Array.isArray(cachedCourse?.lectures) ? cachedCourse.lectures : updatedCourse.lectures,
+        reviews: Array.isArray(cachedCourse?.reviews) ? cachedCourse.reviews : updatedCourse.reviews,
+      }
       if (updatedCourse.isPublished) {
         const updatedCourses = courseData.map(c =>
-          c._id === courseId ? updatedCourse : c
+          c._id === courseId ? courseForStore : c
         );
         if (!courseData.some(c => c._id === courseId)) {
-          updatedCourses.push(updatedCourse);
+          updatedCourses.push(courseForStore);
         }
         dispatch(setCourseData(updatedCourses));
       } else {
         const filteredCourses = courseData.filter(c => c._id !== courseId);
         dispatch(setCourseData(filteredCourses));
       }
+      dispatch(setCreatorCourseData(creatorCourseData.map(course =>
+        course._id === courseId ? { ...course, ...updatedCourse } : course
+      )))
+      if (selectedCourseData?._id === courseId) dispatch(setSelectedCourseData(courseForStore))
 
       navigate("/courses");
       toast.success("Course Updated");
