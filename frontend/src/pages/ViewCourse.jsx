@@ -6,7 +6,8 @@ import { serverUrl } from '../App';
 import { FaArrowLeftLong } from "react-icons/fa6";
 import img from "../assets/empty.jpg"
 import Card from "../components/Card.jsx"
-import { setSelectedCourseData } from '../redux/courseSlice';
+import ReviewCard from "../components/ReviewCard.jsx"
+import { setCourseData, setSelectedCourseData } from '../redux/courseSlice';
 import { FaPlayCircle } from "react-icons/fa";
 import { toast } from 'react-toastify';
 import { FaStar } from "react-icons/fa6";
@@ -36,7 +37,12 @@ function ViewCourse() {
     try {
       const result = await axios.post(serverUrl + "/api/review/givereview", { rating, comment, courseId }, { withCredentials: true })
       toast.success("Review Added")
-      console.log(result.data)
+      const updatedCourse = {
+        ...selectedCourseData,
+        reviews: [...(selectedCourseData?.reviews || []), result.data]
+      }
+      dispatch(setSelectedCourseData(updatedCourse))
+      dispatch(setCourseData(courseData.map(course => course._id === courseId ? updatedCourse : course)))
       setRating(0)
       setComment("")
 
@@ -56,7 +62,7 @@ function ViewCourse() {
 
   // Usage:
   const avgRating = calculateAverageRating(selectedCourseData?.reviews);
-  console.log("Average Rating:", avgRating);
+  const reviewCount = selectedCourseData?.reviews?.length || 0
 
   const courseCreatorId = selectedCourseData?.creator?._id || selectedCourseData?.creator;
   const isCourseCreator = Boolean(userData?._id && String(courseCreatorId) === String(userData._id));
@@ -180,7 +186,7 @@ function ViewCourse() {
             {/* Rating & Price */}
             <div className="flex items-start flex-col justify-between">
               <div className="text-yellow-500 font-medium">
-                ⭐ {avgRating} <span className="text-gray-500">(1,200 reviews)</span>
+                ⭐ {avgRating} <span className="text-gray-500">({reviewCount} {reviewCount === 1 ? "review" : "reviews"})</span>
               </div>
               <div>
                 <span className="text-lg font-semibold text-black">{selectedCourseData?.price}</span>{" "}
@@ -306,6 +312,26 @@ function ViewCourse() {
             </p>
           </div>
         </div>
+        <section className="mt-8 border-t pt-6" aria-labelledby="course-reviews-heading">
+          <h2 id="course-reviews-heading" className="text-xl font-semibold mb-2">Reviews for this course</h2>
+          <p className="text-sm text-gray-500 mb-5">{reviewCount} {reviewCount === 1 ? "review" : "reviews"}</p>
+          {reviewCount ? (
+            <div className="flex flex-wrap gap-6">
+              {selectedCourseData.reviews.map(review => (
+                <ReviewCard
+                  key={review._id}
+                  rating={review.rating}
+                  image={review.user?.photoUrl || img}
+                  text={review.comment}
+                  name={review.user?.name || "Learner"}
+                  role={review.user?.role}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-gray-600">No reviews yet. Be the first to review this course.</p>
+          )}
+        </section>
         <div className="mt-8 border-t pt-6">
           <h2 className="text-xl font-semibold mb-2">Write a Review</h2>
           <div className="mb-4">

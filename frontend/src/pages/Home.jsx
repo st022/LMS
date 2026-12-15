@@ -6,7 +6,6 @@ import Logos from '../components/Logos';
 import Cardspage from '../components/Cardspage';
 import ExploreCourses from '../components/ExploreCourses';
 import About from '../components/About';
-import ReviewPage from '../components/ReviewPage';
 import Footer from '../components/Footer';
 import { useNavigate } from 'react-router-dom';
 function Home() {
@@ -36,7 +35,6 @@ function Home() {
       <ExploreCourses/>
       <Cardspage/>
       <About/>
-      <ReviewPage/>
       <Footer/>
 
       

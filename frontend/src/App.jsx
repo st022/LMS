@@ -24,7 +24,6 @@ import ScrollToTop from './components/ScrollToTop'
 import getCreatorCourseData from './customHooks/getCreatorCourseData'
 import EnrolledCourse from './pages/EnrolledCourse'
 import ViewLecture from './pages/ViewLecture'
-import getAllReviews from './customHooks/getAllReviews'
 import SearchWithAI from './pages/SearchWithAI'
 import QuizGenerator from './pages/admin/QuizGenerator'
 import TakeQuiz from './pages/TakeQuiz'
@@ -40,7 +39,6 @@ function App() {
   getCurrentUser()
   getCouseData()
   getCreatorCourseData()
-  getAllReviews()
 
   if (loading) {
     return <div className='flex items-center justify-center h-screen'>Loading...</div>

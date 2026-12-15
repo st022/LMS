@@ -26,7 +26,10 @@ export const createCourse = async (req, res) => {
 
 export const getPublishedCourses = async (req, res) => {
     try {
-        const courses = await Course.find({ isPublished: true }).select("-quiz").populate("lectures reviews").lean()
+        const courses = await Course.find({ isPublished: true }).select("-quiz").populate("lectures").populate({
+            path: "reviews",
+            populate: { path: "user", select: "name photoUrl role" }
+        }).lean()
         if (!courses) {
             return res.status(404).json({ message: "Course not found" })
         }

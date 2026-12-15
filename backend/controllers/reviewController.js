@@ -26,6 +26,7 @@ export const addReview = async (req, res) => {
     course.reviews.push(review._id);
     await course.save();
 
+    await review.populate("user", "name photoUrl role");
     return res.status(201).json(review);
   } catch (error) {
     console.error("Add Review Error:", error);
