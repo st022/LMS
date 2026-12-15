@@ -84,6 +84,21 @@ function ViewCourse() {
     fetchCourseData()
   }, [courseId, courseData, lectureData, dispatch])
 
+  useEffect(() => {
+    if (!selectedCourseData) return
+    const courseLectures = selectedCourseData.lectures || []
+
+    setSelectedLecture(currentLecture => {
+      const currentLectureIsPlayable = currentLecture
+        && courseLectures.some(lecture => String(lecture._id) === String(currentLecture._id))
+        && (canSeeAllLectures || currentLecture.isPreviewFree)
+      if (currentLectureIsPlayable) return currentLecture
+      return canSeeAllLectures
+        ? courseLectures[0] || null
+        : courseLectures.find(lecture => lecture.isPreviewFree) || null
+    })
+  }, [selectedCourseData, canSeeAllLectures])
+
   // Stripe flow
   const handleBuy = async () => {
     try {
