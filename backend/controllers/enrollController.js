@@ -46,7 +46,6 @@ export const enrollCourse = async (req, res) => {
         });
 
         const courseDetails = course.toObject();
-        delete courseDetails.quiz;
         return res.status(200).json({ message: "Successfully enrolled in course", course: courseDetails });
 
     } catch (error) {

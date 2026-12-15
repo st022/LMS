@@ -26,7 +26,7 @@ export const createCourse = async (req, res) => {
 
 export const getPublishedCourses = async (req, res) => {
     try {
-        const courses = await Course.find({ isPublished: true }).select("-quiz").populate("lectures").populate({
+        const courses = await Course.find({ isPublished: true }).populate("lectures").populate({
             path: "reviews",
             populate: { path: "user", select: "name photoUrl role" }
         }).lean()
@@ -74,7 +74,7 @@ export const getCourseLectures = async (req, res) => {
 export const getCreatorCourses = async (req, res) => {
     try {
         const userId = req.userId
-        const courses = await Course.find({ creator: userId }).select("-quiz")
+        const courses = await Course.find({ creator: userId })
         if (!courses) {
             return res.status(404).json({ message: "Course not found" })
         }
@@ -89,7 +89,7 @@ export const editCourse = async (req, res) => {
     try {
         const { courseId } = req.params;
         const { title, subTitle, description, category, level, price, isPublished } = req.body;
-        let course = await Course.findById(courseId).select("-quiz")
+        let course = await Course.findById(courseId)
         if (!course) {
             return res.status(404).json({ message: "Course not found" })
         }
@@ -103,7 +103,7 @@ export const editCourse = async (req, res) => {
 
         const updateData = { title, subTitle, description, category, level, price, isPublished, ...(thumbnail && { thumbnail }) }
 
-        course = await Course.findByIdAndUpdate(courseId, updateData, { new: true }).select("-quiz")
+        course = await Course.findByIdAndUpdate(courseId, updateData, { new: true })
         return res.status(201).json(course)
     } catch (error) {
         return res.status(500).json({ message: `Failed to update course ${error}` })
@@ -114,7 +114,7 @@ export const editCourse = async (req, res) => {
 export const getCourseById = async (req, res) => {
     try {
         const { courseId } = req.params
-        let course = await Course.findById(courseId).select("-quiz")
+        let course = await Course.findById(courseId)
         if (!course) {
             return res.status(404).json({ message: "Course not found" })
         }
@@ -154,7 +154,7 @@ export const createLecture = async (req, res) => {
             return res.status(400).json({ message: "Lecture Title required" })
         }
         const lecture = await Lecture.create({ lectureTitle })
-        const course = await Course.findById(courseId).select("-quiz")
+        const course = await Course.findById(courseId)
         if (course) {
             course.lectures.push(lecture._id)
 
@@ -172,7 +172,7 @@ export const createLecture = async (req, res) => {
 export const getCourseLecture = async (req, res) => {
     try {
         const { courseId } = req.params
-        const course = await Course.findById(courseId).select("-quiz")
+        const course = await Course.findById(courseId)
         if (!course) {
             return res.status(404).json({ message: "Course not found" })
         }

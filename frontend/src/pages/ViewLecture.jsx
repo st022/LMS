@@ -133,7 +133,7 @@ function ViewLecture() {
       link.remove();
       URL.revokeObjectURL(fileUrl);
     } catch (error) {
-      toast.error('Could not download your certificate. Complete every lecture and pass the quiz first.');
+      toast.error('Could not download your certificate. Complete every lecture first.');
     }
   };
 
@@ -182,19 +182,15 @@ function ViewLecture() {
             <p className="font-semibold text-gray-800">
               Lecture progress: {progress.completedLectureIds.length} / {lectures.length}
             </p>
-            {!progress.allLecturesCompleted ? (
-              <p className="mt-1 text-sm text-gray-600">Mark each lecture complete to unlock the course quiz.</p>
-            ) : !progress.quizPassed ? (
-              <button onClick={() => navigate(`/quiz/${courseId}`)} className="mt-3 rounded-lg bg-indigo-700 px-4 py-2 font-medium text-white">
-                All lectures complete — take the quiz
-              </button>
-            ) : (
+            {progress.allLecturesCompleted ? (
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <p className="text-sm font-medium text-green-700">Course complete and quiz passed!</p>
+                <p className="text-sm font-medium text-green-700">All course lectures completed!</p>
                 <button onClick={downloadCertificate} className="rounded-lg bg-green-700 px-4 py-2 font-medium text-white">
                   Download certificate PDF
                 </button>
               </div>
+            ) : (
+              <p className="mt-1 text-sm text-gray-600">Complete every lecture to finish the course.</p>
             )}
           </div>
         )}

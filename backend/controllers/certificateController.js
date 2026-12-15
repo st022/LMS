@@ -14,11 +14,11 @@ export const downloadCertificate = async (req, res) => {
         const progress = user.courseProgress.find(item => item.course.toString() === courseId.toString())
         const completedIds = new Set((progress?.completedLectures || []).map(id => id.toString()))
         const allLecturesCompleted = course.lectures.length > 0 && course.lectures.every(id => completedIds.has(id.toString()))
-        if (!allLecturesCompleted || !progress?.quizPassed) {
-            return res.status(403).json({ message: "Complete every lecture and pass the course quiz before downloading your certificate." })
+        if (!allLecturesCompleted) {
+            return res.status(403).json({ message: "Complete every lecture before downloading your certificate." })
         }
 
-        const issuedOn = progress.quizPassedAt || progress.completedAt || new Date()
+        const issuedOn = progress.completedAt || new Date()
         const pdf = buildCertificatePdf({
             studentName: user.name,
             courseTitle: course.title,

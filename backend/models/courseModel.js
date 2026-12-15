@@ -45,12 +45,6 @@ const courseSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Review'
         }],
-    quiz: [{
-        question: { type: String, required: true, trim: true },
-        options: { type: [String], required: true },
-        correctAnswer: { type: Number, required: true, min: 0, max: 3 },
-        explanation: { type: String, default: '' }
-    }],
 },{timestamps:true})
 
 // Text index for title + description to support simple search queries

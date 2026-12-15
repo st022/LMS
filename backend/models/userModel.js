@@ -42,10 +42,6 @@ const userSchema = new mongoose.Schema(
     courseProgress: [{
       course: { type: mongoose.Schema.Types.ObjectId, ref: 'Course', required: true },
       completedLectures: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Lecture' }],
-      quizPassed: { type: Boolean, default: false },
-      quizScore: { type: Number },
-      quizTotal: { type: Number },
-      quizPassedAt: { type: Date },
       completedAt: { type: Date }
     }],
     resetOtp:{

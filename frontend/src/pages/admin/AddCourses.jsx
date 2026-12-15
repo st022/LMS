@@ -49,7 +49,7 @@ function AddCourses() {
       setDescription(selectedCourse.description || "")
       setCategory(selectedCourse.category || "")
       setLevel(selectedCourse.level || "")
-      setPrice(selectedCourse.price || "")
+      setPrice(selectedCourse.price ?? "")
       setFrontendImage(selectedCourse.thumbnail || img)
       setIsPublished(selectedCourse?.isPublished)
 
@@ -140,7 +140,6 @@ function AddCourses() {
         <h2 className="text-2xl font-semibold md:pl-[60px]">Add detail information regarding course</h2>
         <div className="space-x-2 space-y-2 ">
           <button className="bg-black text-white px-4 py-2 rounded-md" onClick={() => navigate(`/createlecture/${selectedCourse?._id}`)}>Go to lectures page</button>
-          <button className="bg-indigo-700 text-white px-4 py-2 rounded-md" onClick={() => navigate(`/createquiz/${courseId}`)}>Quiz Generator</button>
 
         </div>
       </div>

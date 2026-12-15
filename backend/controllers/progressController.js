@@ -2,7 +2,7 @@ import Course from "../models/courseModel.js"
 import User from "../models/userModel.js"
 
 const getStudentCourse = async (courseId, userId) => {
-    const course = await Course.findOne({ _id: courseId, enrolledStudents: userId }).select("title lectures quiz")
+    const course = await Course.findOne({ _id: courseId, enrolledStudents: userId }).select("title lectures")
     if (!course) return { error: { status: 404, message: "Course not found or you are not enrolled in it." } }
     return { course }
 }
@@ -20,9 +20,6 @@ const getProgressPayload = (course, progress) => {
         lectures,
         completedLectureIds: completedIds,
         allLecturesCompleted: lectures.length > 0 && lectures.every(lecture => lecture.completed),
-        quizPassed: Boolean(progress?.quizPassed),
-        quizScore: progress?.quizScore ?? null,
-        quizTotal: progress?.quizTotal ?? null,
         completedAt: progress?.completedAt ?? null
     }
 }

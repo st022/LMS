@@ -12,7 +12,6 @@ import { handleStripeWebhook } from "./controllers/paymentController.js"
 import helmet from "helmet"
 import rateLimit from "express-rate-limit"
 import enrollRouter from "./routes/enrollRoute.js"
-import quizRouter from "./routes/quizRoute.js"
 import progressRouter from "./routes/progressRoute.js"
 import { downloadCertificate } from "./controllers/certificateController.js"
 import isAuth from "./middlewares/isAuth.js"
@@ -81,7 +80,6 @@ app.use("/api/course", courseRouter)
 app.use("/api/review", reviewRouter)
 app.use("/api/payment", paymentRouter)
 app.use("/api/enroll", enrollRouter)
-app.use("/api/quiz", quizRouter)
 app.use("/api/progress", progressRouter)
 app.get("/api/certificate/:courseId", isAuth, authorize("student"), downloadCertificate)
 

@@ -25,8 +25,6 @@ import getCreatorCourseData from './customHooks/getCreatorCourseData'
 import EnrolledCourse from './pages/EnrolledCourse'
 import ViewLecture from './pages/ViewLecture'
 import SearchWithAI from './pages/SearchWithAI'
-import QuizGenerator from './pages/admin/QuizGenerator'
-import TakeQuiz from './pages/TakeQuiz'
 
 // Set VITE_API_URL in production (for example, to the Render backend URL).
 // Local development can keep using the Vite proxy with an empty value.
@@ -74,8 +72,6 @@ function App() {
         <Route path='/dashboard' element={userData?.role === "educator" ? <Dashboard /> : <Navigate to={"/signup"} />} />
         <Route path='/courses' element={userData?.role === "educator" ? <Courses /> : <Navigate to={"/signup"} />} />
         <Route path='/addcourses/:courseId' element={userData?.role === "educator" ? <AddCourses /> : <Navigate to={"/signup"} />} />
-        <Route path='/createquiz/:courseId' element={userData?.role === "educator" ? <QuizGenerator /> : <Navigate to={"/signup"} />} />
-        <Route path='/quiz/:courseId' element={userData?.role === "student" ? <TakeQuiz /> : <Navigate to={"/signup"} />} />
         <Route path='/createcourses' element={userData?.role === "educator" ? <CreateCourse /> : <Navigate to={"/signup"} />} />
         <Route path='/createlecture/:courseId' element={userData?.role === "educator" ? <CreateLecture /> : <Navigate to={"/signup"} />} />
         <Route path='/editlecture/:courseId/:lectureId' element={userData?.role === "educator" ? <EditLecture /> : <Navigate to={"/signup"} />} />
