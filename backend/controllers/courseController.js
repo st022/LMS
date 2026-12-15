@@ -98,7 +98,10 @@ export const editCourse = async (req, res) => {
         }
         let thumbnail;
         if (req.file) {
-            thumbnail = `${req.protocol}://${req.get('host')}/public/${req.file.filename}`
+            thumbnail = await uploadOnCloudinary(req.file.path)
+            if (!thumbnail) {
+                return res.status(502).json({ message: "Thumbnail upload failed. Check the Cloudinary settings on the backend." })
+            }
         }
 
         const updateData = { title, subTitle, description, category, level, price, isPublished, ...(thumbnail && { thumbnail }) }
