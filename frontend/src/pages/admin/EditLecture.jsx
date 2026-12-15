@@ -19,7 +19,7 @@ function EditLecture() {
     const [videoUrl,setVideoUrl] = useState(null)
     const [videoPreviewUrl, setVideoPreviewUrl] = useState(selectedLecture.videoUrl || "")
     const [lectureTitle,setLectureTitle] = useState(selectedLecture.lectureTitle)
-    const [isPreviewFree,setIsPreviewFree] = useState(false)
+    const [isPreviewFree,setIsPreviewFree] = useState(Boolean(selectedLecture.isPreviewFree))
 
     useEffect(() => {
       if (!videoUrl) {
@@ -147,10 +147,11 @@ function EditLecture() {
           <div className="flex items-center gap-3">
             <input
               type="checkbox"
+              id="isFree"
               
               className="accent-[black] h-4 w-4"
-              
-              onChange={() => setIsPreviewFree(prev=>!prev)}
+              checked={isPreviewFree}
+              onChange={(event) => setIsPreviewFree(event.target.checked)}
             />
             <label htmlFor="isFree" className="text-sm text-gray-700">Is this video FREE</label>
           </div>
