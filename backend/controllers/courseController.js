@@ -107,6 +107,11 @@ export const editCourse = async (req, res) => {
         const updateData = { title, subTitle, description, category, level, price, isPublished, ...(thumbnail && { thumbnail }) }
 
         course = await Course.findByIdAndUpdate(courseId, updateData, { new: true })
+            .populate("lectures")
+            .populate({
+                path: "reviews",
+                populate: { path: "user", select: "name photoUrl role" }
+            })
         return res.status(201).json(course)
     } catch (error) {
         return res.status(500).json({ message: `Failed to update course ${error}` })

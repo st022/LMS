@@ -89,12 +89,16 @@ function AddCourses() {
 
       const updatedCourse = result.data;
       const cachedCourse = courseData.find(course => course._id === courseId)
+      const cachedLecturesArePopulated = Array.isArray(cachedCourse?.lectures)
+        && cachedCourse.lectures.every(lecture => lecture && typeof lecture === "object" && lecture._id)
+      const cachedReviewsArePopulated = Array.isArray(cachedCourse?.reviews)
+        && cachedCourse.reviews.every(review => review && typeof review === "object" && review._id)
       const courseForStore = {
         ...cachedCourse,
         ...updatedCourse,
-        // The edit endpoint returns lecture IDs; keep populated lecture data in the client cache.
-        lectures: Array.isArray(cachedCourse?.lectures) ? cachedCourse.lectures : updatedCourse.lectures,
-        reviews: Array.isArray(cachedCourse?.reviews) ? cachedCourse.reviews : updatedCourse.reviews,
+        // Keep populated course details in the client cache after saving basic course fields.
+        lectures: cachedLecturesArePopulated ? cachedCourse.lectures : updatedCourse.lectures,
+        reviews: cachedReviewsArePopulated ? cachedCourse.reviews : updatedCourse.reviews,
       }
       if (updatedCourse.isPublished) {
         const updatedCourses = courseData.map(c =>
